@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ВНИРО - Полный макет (Одобренный)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; background-color: #ffffff; color: #0A192F; }
         * { border-radius: 0 !important; }
 
         .bg-vniro-dark { background-color: #0A192F; }
-        .bg-vniro-cyan { background-color: #00E5FF; }
-        .text-vniro-cyan { color: #00E5FF; }
-        .border-vniro-cyan { border-color: #00E5FF; }
+        .bg-[#00E5FF] { background-color: #00E5FF; }
+        .text-[#00E5FF] { color: #00E5FF; }
+        .border-[#00E5FF] { border-color: #00E5FF; }
 
         /* Легкая заглушка вместо тяжелого Base64 */
         .bg-placeholder {
@@ -332,66 +332,161 @@
         .catalog__card:hover .catalog__card-action svg {
             transform: translateX(0.25rem);
         }
+
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .step-solid { position: absolute; top: 0; bottom: 0; left: 0; width: 42.68vw; background-color: #031422; }
+        .step-1 { position: absolute; top: 0; bottom: 0; left: 42.68vw; width: 6vw; background-color: rgba(0, 140, 200, 0.45); border-right: 1px solid rgba(0, 229, 255, 0.2); }
+        .step-2 { position: absolute; top: 0; bottom: 0; left: 48.68vw; width: 3vw; background-color: rgba(0, 190, 255, 0.2); border-right: 1px solid rgba(0, 229, 255, 0.1); }
+        .text-gradient {
+            background: linear-gradient(180deg, #66EFFF 0%, #00BBE6 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-title {
+            font-size: clamp(80px, 10.5vw, 190px);
+            letter-spacing: clamp(10px, 1.8vw, 32px);
+            line-height: 0.85;
+            white-space: nowrap;
+        }
+        .tracking-super { letter-spacing: 0.15em; }
 </style>
 </head>
 <body class="overflow-x-hidden">
-    <!-- HERO SECTION (APP 1) -->
-    <section class="bg-vniro-dark text-white relative min-h-[90vh] flex flex-col justify-between overflow-hidden">
 
-        <div class="radar-circle w-[600px] h-[600px] right-[-100px] top-[-100px]"></div>
-        <div class="radar-circle w-[900px] h-[900px] right-[-250px] top-[-250px]"></div>
-        <div class="radar-circle w-[1200px] h-[1200px] right-[-400px] top-[-400px]"></div>
+<header class="relative w-full h-[100vh] min-h-[900px] bg-[#021E35] overflow-hidden flex flex-col font-manrope">
 
-        <nav class="border-b border-white/10 relative z-20">
-            <div class="max-w-[1400px] mx-auto px-6 h-24 flex items-center justify-between">
-                <div class="text-3xl font-extrabold tracking-tighter text-white uppercase">ВНИРО</div>
-                <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-widest text-gray-300">
-                    <a href="#" class="hover:text-vniro-cyan transition-colors">Об институте</a>
-                    <a href="#" class="hover:text-vniro-cyan transition-colors">Наука</a>
-                    <a href="#" class="hover:text-vniro-cyan transition-colors">Филиалы</a>
-                    <a href="#" class="hover:text-vniro-cyan transition-colors">Услуги</a>
-                    <a href="#" class="hover:text-vniro-cyan transition-colors">Пресс-центр</a>
+        <!-- 1. ДИНАМИЧНЫЙ ФОН: Глубокий синий + Свечение (Создает объем и контраст) -->
+        <div class="absolute inset-0 z-0">
+            <!-- Радиальное свечение под текстом для максимального контраста -->
+            <div class="absolute top-[20%] left-[-10%] w-[50vw] h-[50vw] bg-[#00E5FF]/10 rounded-full blur-[120px] pointer-events-none"></div>
+        </div>
+
+        <!-- 2. МОНОЛИТНОЕ ПАРЯЩЕЕ ФОТО (Динамика и отрыв от краев) -->
+        <!-- Вместо скучного разреза пополам, фото висит как массивный блок с жесткой тенью -->
+        <div class="absolute top-24 right-0 bottom-[10vh] w-[55vw] z-10 bg-[#004785] shadow-[[-40px_40px_80px_rgba(0,0,0,0.7)]] group overflow-hidden border-l border-b border-white/10">
+            <img src="./hero-bg.jpg" class="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105" alt="Ocean">
+            <!-- Внутренняя технологичная рамка -->
+            <div class="absolute inset-0 border-[2px] border-transparent group-hover:border-[#00E5FF]/30 transition-colors duration-700 pointer-events-none"></div>
+            <!-- Легкий градиент слева, чтобы наезжающий текст читался идеально -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#021E35] via-transparent to-transparent opacity-60 pointer-events-none"></div>
+        </div>
+
+        <!-- 3. НАВИГАЦИЯ (Острая, контрастная, чистая) -->
+        <nav class="relative z-30 w-full max-w-[1400px] mx-auto px-6 h-24 grid grid-cols-12 gap-6 items-center border-b border-white/10">
+            <div class="col-span-12 lg:col-span-4 flex items-center gap-6">
+                <img src="./logo.png" alt="ВНИРО" class="h-11 w-auto shrink-0">
+                <div class="w-[1px] h-10 bg-white/20 hidden lg:block"></div>
+                <div class="text-[8px] font-extrabold tracking-[0.2em] text-white/80 uppercase leading-[1.6] hidden lg:block">
+                    Всероссийский научно-исследовательский<br>институт рыбного хозяйства
                 </div>
-                <div class="flex space-x-4">
-                    <button class="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-vniro-cyan hover:text-vniro-cyan transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    </button>
-                </div>
+            </div>
+            <div class="col-span-12 lg:col-span-6 flex justify-start lg:justify-center gap-12 text-[10px] font-extrabold tracking-[0.25em] uppercase text-white">
+                <a href="#" class="hover:text-[#00E5FF] transition-colors relative group py-2">
+                    Наука
+                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#00E5FF] scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                </a>
+                <a href="#" class="hover:text-[#00E5FF] transition-colors relative group py-2">
+                    Проекты
+                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#00E5FF] scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                </a>
+                <a href="#" class="hover:text-[#00E5FF] transition-colors relative group py-2">
+                    Пресс-служба
+                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#00E5FF] scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                </a>
+            </div>
+            <div class="col-span-12 lg:col-span-2 flex justify-end items-center gap-6 text-white">
+                <button class="hover:text-[#00E5FF] transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </button>
+                <div class="text-[11px] font-extrabold tracking-[0.25em] uppercase cursor-pointer hover:text-[#00E5FF] transition-colors">RU</div>
             </div>
         </nav>
 
-        <div class="max-w-[1400px] mx-auto px-6 flex-1 flex flex-col justify-center relative z-20 w-full pt-16 pb-48">
-            <div class="max-w-4xl">
-                <div class="flex items-center mb-8">
-                    <div class="w-16 h-px bg-vniro-cyan mr-6"></div>
-                    <span class="text-sm uppercase tracking-[0.3em] text-vniro-cyan font-bold">Государственный научный центр РФ</span>
+        <!-- 4. КОНТЕНТ (Вау-эффект, Контраст, Интеграция) -->
+        <div class="relative z-20 w-full max-w-[1400px] mx-auto px-6 flex-1 flex flex-col justify-center pointer-events-none pb-20">
+            <div class="max-w-[800px] pointer-events-auto relative">
+
+                <!-- Агрессивный циановый маркер (Динамика) -->
+                <div class="absolute -left-6 md:-left-12 top-2 w-2 md:w-3 h-32 bg-[#00E5FF] shadow-[0_0_30px_rgba(0,229,255,0.6)]"></div>
+
+                <!-- Надзаголовок (В стиле нижних карточек) -->
+                <div class="flex items-center gap-4 mb-8 pl-2">
+                    <span class="text-[11px] font-black tracking-[0.3em] text-[#00E5FF] uppercase">Государственный научный центр РФ</span>
                 </div>
 
-                <h1 class="text-7xl md:text-9xl font-extrabold uppercase tracking-tighter mb-10 leading-none">ВНИРО</h1>
+                <!-- МАССИВНАЯ ТИПОГРАФИКА (Вау-эффект и Контраст) -->
+                <!-- Часть букв залита белым, часть — прозрачная с циановой обводкой. Это создает сумасшедший архитектурный объем! -->
+                <h1 class="font-montserrat font-black leading-[0.85] tracking-tighter mb-10 pl-2 drop-shadow-[0_20px_40px_rgba(2,30,53,0.8)]" style="font-size: clamp(80px, 12vw, 190px);">
+                    <span class="text-white">ВНИ</span><span class="text-transparent" style="-webkit-text-stroke: 3px #00E5FF;">РО</span>
+                </h1>
 
-                <p class="text-2xl md:text-3xl font-light text-gray-300 border-l-4 border-vniro-cyan pl-8 mb-16 leading-relaxed">
-                    Исследования, экспертиза и инновации<br>для сохранения водных биоресурсов России
+                <!-- Подзаголовок (Плотный, жирный, читаемый — как в теле сайта) -->
+                <p class="text-[22px] md:text-[34px] font-bold text-white/95 leading-[1.2] mb-14 max-w-[650px] pl-6 border-l border-white/20">
+                    Исследования, экспертиза и инновации для сохранения водных биоресурсов России
                 </p>
 
-                <a href="#" class="inline-flex items-center justify-center px-12 py-6 bg-transparent border-2 border-white hover:bg-vniro-cyan hover:border-vniro-cyan hover:text-vniro-dark font-bold text-sm uppercase tracking-widest transition-all duration-300">
-                    Узнать больше
-                    <svg class="w-6 h-6 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                <!-- Динамичная кнопка (Жесткая геометрия, hover-анимация вращения) -->
+                <a href="#" class="inline-flex items-center gap-6 group pl-2">
+                    <span class="flex items-center justify-center w-16 h-16 bg-[#00E5FF] text-[#021E35] shadow-[0_0_20px_rgba(0,229,255,0.3)] group-hover:shadow-[0_0_30px_rgba(0,229,255,0.6)] transition-all duration-500 group-hover:scale-110">
+                        <!-- Стрелка, которая динамично поворачивается -->
+                        <svg class="w-6 h-6 -rotate-45 group-hover:rotate-0 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="square" stroke-linejoin="miter" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                    <span class="text-[13px] font-extrabold uppercase tracking-[0.25em] text-white group-hover:text-[#00E5FF] transition-colors">
+                        Узнать больше
+                    </span>
                 </a>
             </div>
         </div>
-    </section>
 
-    <!-- ТЕЛО САЙТА (APP 2) -->
+        <!-- 5. ИДЕАЛЬНАЯ СТЫКОВКА С НИЗОМ САЙТА -->
+        <!-- pb-32 гарантирует, что блок конференции наедет на пустоту, не закрыв текст футера -->
+        <div class="relative z-30 w-full border-t border-white/10 backdrop-blur-sm bg-[#021E35]/50">
+            <div class="max-w-[1400px] mx-auto px-6 pt-6 pb-32 flex items-center gap-4 text-[10px] font-extrabold tracking-[0.25em] text-white/60 uppercase">
+                <span class="w-2 h-2 bg-[#00E5FF] animate-pulse"></span>
+                Лососевая путина 2026: от Приморья до Аляски
+            </div>
+        </div>
+    </header>
 
+    <!-- ФОНОВЫЕ ЭЛЕМЕНТЫ: АМЕБЫ РАСКИДАННЫЕ ПО ВСЕМУ ТЕЛУ (БЕЗ ЗАЕЗДА НА HERO) -->
+    <div class="absolute top-0 left-0 w-full h-[100%] min-h-[3500px] pointer-events-none z-0 overflow-hidden flex justify-center">
+        <div class="relative w-full max-w-[1400px] h-full">
+
+            <!-- Амеба 1: Пустота СПРАВА, под конференцией (Гарантированно ниже Hero) -->
+            <svg viewBox="0 0 200 200" class="absolute top-[400px] -right-[150px] w-[500px] text-[#00E5FF] opacity-[0.08]" fill="currentColor">
+              <path d="M51.7,-67.4C66.1,-58.3,76.3,-41.4,81.1,-23.4C85.9,-5.4,85.3,13.7,78.2,30.3C71.1,46.9,57.5,61,41.2,69.5C24.9,78,-8.7,80.9,-24.1,75.1C-39.5,69.3,-56.7,54.8,-66.8,38C-76.9,21.2,-79.9,2.1,-75.3,-14.8C-70.7,-31.7,-58.5,-46.4,-43.8,-55.6C-29.1,-64.8,-14.5,-68.5,1.5,-70.5C17.5,-72.5,35,-72.8,51.7,-67.4Z" transform="translate(100 100)" />
+            </svg>
+
+            <!-- Амеба 2: Пустота СЛЕВА, середина блока Направлений -->
+            <svg viewBox="0 0 200 200" class="absolute top-[900px] -left-[150px] w-[450px] text-[#00E5FF] opacity-10" fill="currentColor">
+              <path d="M42.7,-73.4C55.9,-65.8,67.6,-54.3,76.4,-40.4C85.2,-26.5,91.1,-10.2,88.7,4.8C86.3,19.8,75.6,33.5,63.9,45.3C52.2,57.1,39.5,67,24.8,73.5C10.1,80,-6.6,83.1,-21.8,79.5C-37,75.9,-50.7,65.6,-61.7,53.2C-72.7,40.8,-81,26.3,-84.3,10.6C-87.6,-5.1,-85.9,-22,-77.9,-35.5C-69.9,-49,-55.6,-59.1,-41.4,-66.4C-27.2,-73.7,-13.6,-78.2,1.2,-79.8C16,-81.4,32,-80.1,42.7,-73.4Z" transform="translate(100 100)" />
+            </svg>
+
+            <!-- Амеба 3: Пустота СПРАВА, переход между Направлениями и Новостями -->
+            <svg viewBox="0 0 200 200" class="absolute top-[1450px] -right-[120px] w-[550px] text-[#00E5FF] opacity-[0.07]" fill="currentColor">
+              <path d="M29.1,-46.4C37.6,-36.4,44.2,-26.6,50.1,-15C56,-3.4,61.2,10.1,58.3,21.6C55.4,33.1,44.4,42.6,31.7,51.2C19,59.8,4.6,67.5,-9.7,69.8C-24,72.1,-38.2,69,-48.9,59.8C-59.6,50.6,-66.8,35.3,-71.3,19.2C-75.8,3.1,-77.6,-13.8,-70.8,-27.2C-64,-40.6,-48.6,-50.5,-34.2,-57.8C-19.8,-65.1,-6.4,-69.8,4.5,-75.6C15.4,-81.4,20.6,-56.4,29.1,-46.4Z" transform="translate(100 100)" />
+            </svg>
+
+            <!-- Амеба 4: Пустота СЛЕВА, середина блока Новостей -->
+            <svg viewBox="0 0 200 200" class="absolute top-[2000px] -left-[180px] w-[600px] text-[#00E5FF] opacity-[0.06]" fill="currentColor">
+              <path d="M43.6,-73C56.6,-66.9,67.2,-55.1,75.1,-41.4C83,-27.7,88.2,-12.1,86.6,3C85,18.1,76.6,32.7,65.7,44.7C54.8,56.7,41.4,66.1,26.4,72.2C11.4,78.3,-5.2,81.1,-21.2,78.4C-37.2,75.7,-52.6,67.5,-63.9,55.3C-75.2,43.1,-82.4,26.9,-84.9,9.9C-87.4,-7.1,-85.2,-24.9,-77.1,-39.7C-69,-54.5,-55,-66.3,-40.2,-71.7C-25.4,-77.1,-9.8,-76.1,3.4,-80.6C16.6,-85.1,30.6,-79.1,43.6,-73Z" transform="translate(100 100)" />
+            </svg>
+
+            <!-- Амеба 5: Пустота СПРАВА, самый низ (перед футером) -->
+            <svg viewBox="0 0 200 200" class="absolute top-[2550px] -right-[100px] w-[400px] text-[#00E5FF] opacity-[0.09]" fill="currentColor">
+              <path d="M38.1,-62.4C50.1,-52.7,61,-42.6,68.9,-30C76.8,-17.4,81.7,-2.3,79.5,11.8C77.3,25.9,68,39,56.3,49C44.6,59,30.5,65.9,15.6,71.5C0.7,77.1,-15,81.4,-29.4,78.3C-43.8,75.2,-56.9,64.7,-66.2,52C-75.5,39.3,-81,24.4,-82.4,9.2C-83.8,-6,-81.1,-21.5,-73.4,-34C-65.7,-46.5,-53,-56,-40.1,-65.4C-27.2,-74.8,-14.1,-84.1,-0.3,-83.7C13.5,-83.3,26.1,-72.1,38.1,-62.4Z" transform="translate(100 100)" />
+            </svg>
+
+        </div>
+    </div>
     <section class="max-w-[1400px] mx-auto px-6 -mt-24 relative z-30 mb-40">
-        <div class="bg-white shadow-[0_30px_60px_rgba(0,0,0,0.1)] flex flex-col md:flex-row border-t-4 border-vniro-cyan">
-            <div class="p-10 md:w-1/3 border-b md:border-b-0 md:border-r border-gray-200 bg-gray-50 flex flex-col justify-center">
+        <div class="bg-white shadow-[0_30px_60px_rgba(0,0,0,0.1)] flex flex-col md:flex-row border-t-4 border-[#00E5FF]">
+            <div class="p-10 md:w-1/3 border-b-[4px] md:border-b-0 md:border-r-[4px] border-[#021E35] bg-gray-50 flex flex-col justify-center">
                 <span class="text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase block mb-4">Ближайшая конференция</span>
-                <div class="text-4xl font-extrabold text-vniro-dark">21 марта 2026</div>
+                <div class="text-4xl font-extrabold text-[#021E35]">21 марта 2026</div>
             </div>
             <div class="p-10 md:w-2/3 flex flex-col md:flex-row items-start md:items-center justify-between">
-                <p class="text-xl font-bold text-vniro-dark leading-snug md:pr-10">Современные методы оценки и рационального использования водных биологических ресурсов</p>
-                <a href="#" class="mt-6 md:mt-0 whitespace-nowrap text-xs font-bold uppercase tracking-widest text-vniro-cyan border-b-2 border-vniro-cyan pb-1 hover:text-vniro-dark hover:border-vniro-dark transition-colors">
+                <p class="text-xl font-bold text-[#021E35] leading-snug md:pr-10">Современные методы оценки и рационального использования водных биологических ресурсов</p>
+                <a href="#" class="mt-6 md:mt-0 whitespace-nowrap text-xs font-bold uppercase tracking-widest text-[#00E5FF] border-b-2 border-[#00E5FF] pb-1 hover:text-[#021E35] hover:border-vniro-dark transition-colors">
                     Подробнее
                 </a>
             </div>
@@ -419,7 +514,7 @@
                     <!-- Элементы управления слайдером -->
                     <div class="absolute bottom-0 left-0 bg-vniro-dark text-white flex z-20 shadow-[10px_-10px_30px_rgba(0,0,0,0.1)]">
                         <!-- Кнопка Назад -->
-                        <button class="w-16 h-16 flex items-center justify-center border-r border-gray-700 hover:bg-vniro-cyan hover:text-vniro-dark transition-colors group focus:outline-none cursor-pointer">
+                        <button class="w-16 h-16 flex items-center justify-center border-r border-gray-700 hover:bg-[#00E5FF] hover:text-[#021E35] transition-colors group focus:outline-none cursor-pointer">
                             <svg class="w-6 h-6 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                             </svg>
@@ -427,13 +522,13 @@
 
                         <!-- Индикатор / Пагинация -->
                         <div class="px-8 flex items-center justify-center font-mono text-sm tracking-widest select-none">
-                            <span class="text-vniro-cyan font-bold">01</span>
+                            <span class="text-[#00E5FF] font-bold">01</span>
                             <span class="text-gray-600 mx-3">/</span>
                             <span class="text-gray-400 font-medium">04</span>
                         </div>
 
                         <!-- Кнопка Вперед -->
-                        <button class="w-16 h-16 flex items-center justify-center border-l border-gray-700 hover:bg-vniro-cyan hover:text-vniro-dark transition-colors group focus:outline-none cursor-pointer">
+                        <button class="w-16 h-16 flex items-center justify-center border-l border-gray-700 hover:bg-[#00E5FF] hover:text-[#021E35] transition-colors group focus:outline-none cursor-pointer">
                             <svg class="w-6 h-6 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M9 5l7 7-7 7"></path>
                             </svg>
@@ -443,10 +538,10 @@
 
             <div class="lg:w-5/12 lg:-ml-32 lg:mt-24 bg-white p-12 z-10 border border-gray-100 shadow-[0_30px_60px_rgba(10,25,47,0.12)] flex flex-col justify-center">
                 <div class="flex items-center mb-6">
-                    <div class="w-12 h-px bg-vniro-cyan mr-4"></div>
+                    <div class="w-12 h-px bg-[#00E5FF] mr-4"></div>
                     <span class="text-[10px] font-bold tracking-[0.2em] text-gray-500 uppercase">04 декабря 2026</span>
                 </div>
-                <h2 class="text-3xl font-extrabold leading-[1.3] mb-10 text-vniro-dark tracking-tight">
+                <h2 class="text-3xl font-extrabold leading-[1.3] mb-10 text-[#021E35] tracking-tight">
                     Визит руководства Росрыболовства и ВНИРО на Невский ССЗ: ход строительства научно-исследовательских судов проекта 17050
 </h2>
                 <a href="#" class="inline-flex items-center justify-center border-2 border-vniro-dark px-10 py-5 font-bold text-xs uppercase tracking-widest hover:bg-vniro-dark hover:text-white transition-colors w-max">
@@ -476,11 +571,11 @@
         <div class="flex justify-between items-end mb-16">
             <div>
                 <span class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase block mb-4 flex items-center">
-                    <span class="w-8 h-px bg-vniro-cyan mr-4 inline-block"></span>Пресс-центр
+                    <span class="w-8 h-px bg-[#00E5FF] mr-4 inline-block"></span>Пресс-центр
                 </span>
-                <h2 class="text-5xl font-extrabold text-vniro-dark tracking-tight">Новости и события</h2>
+                <h2 class="text-5xl font-extrabold text-[#021E35] tracking-tight">Новости и события</h2>
             </div>
-            <a href="#" class="hidden md:flex text-xs font-bold uppercase tracking-widest text-vniro-dark hover:text-vniro-cyan transition-colors items-center group pb-2 border-b-2 border-transparent hover:border-vniro-cyan">
+            <a href="#" class="hidden md:flex text-xs font-bold uppercase tracking-widest text-[#021E35] hover:text-[#00E5FF] transition-colors items-center group pb-2 border-b-2 border-transparent hover:border-[#00E5FF]">
                 Все новости <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </a>
         </div>
@@ -497,10 +592,10 @@
                         <div class="absolute inset-0 bg-vniro-dark/0 group-hover:bg-vniro-dark/5 transition-colors duration-500"></div>
                     </div>
                     <div class="border-t-2 border-vniro-dark pt-4 mb-4 flex justify-between items-start">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-vniro-dark group-hover:text-vniro-cyan transition-colors">Аквакультура</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#021E35] group-hover:text-[#00E5FF] transition-colors">Аквакультура</span>
                         <time class="text-[10px] text-gray-400 font-mono">10.12.2026</time>
                     </div>
-                    <h3 class="text-lg font-bold leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">Итоги и перспективы аквакультуры: совещание Минсельхоза Карелии</h3>
+                    <h3 class="text-lg font-bold leading-snug text-[#021E35] group-hover:text-[#00E5FF] transition-colors">Итоги и перспективы аквакультуры: совещание Минсельхоза Карелии</h3>
                 </a>
 
                 <!-- Новость 2 -->
@@ -510,10 +605,10 @@
                         <div class="absolute inset-0 bg-vniro-dark/0 group-hover:bg-vniro-dark/5 transition-colors duration-500"></div>
                     </div>
                     <div class="border-t-2 border-vniro-dark pt-4 mb-4 flex justify-between items-start">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-vniro-dark group-hover:text-vniro-cyan transition-colors">Издания</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#021E35] group-hover:text-[#00E5FF] transition-colors">Издания</span>
                         <time class="text-[10px] text-gray-400 font-mono">09.12.2026</time>
                     </div>
-                    <h3 class="text-lg font-bold leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">97-й выпуск сборника «Актуальные вопросы пресноводной аквакультуры»</h3>
+                    <h3 class="text-lg font-bold leading-snug text-[#021E35] group-hover:text-[#00E5FF] transition-colors">97-й выпуск сборника «Актуальные вопросы пресноводной аквакультуры»</h3>
                 </a>
 
                 <!-- Новость 3 -->
@@ -523,40 +618,40 @@
                         <div class="absolute inset-0 bg-vniro-dark/0 group-hover:bg-vniro-dark/5 transition-colors duration-500"></div>
                     </div>
                     <div class="border-t-2 border-vniro-dark pt-4 mb-4 flex justify-between items-start">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-vniro-dark group-hover:text-vniro-cyan transition-colors">Экспедиции</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#021E35] group-hover:text-[#00E5FF] transition-colors">Экспедиции</span>
                         <time class="text-[10px] text-gray-400 font-mono">08.12.2026</time>
                     </div>
-                    <h3 class="text-lg font-bold leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">Экспедиции ТИНРО: оценка запасов промысловых видов крабов на Дальнем Востоке</h3>
+                    <h3 class="text-lg font-bold leading-snug text-[#021E35] group-hover:text-[#00E5FF] transition-colors">Экспедиции ТИНРО: оценка запасов промысловых видов крабов на Дальнем Востоке</h3>
                 </a>
             </div>
 
             <!-- Календарь (Типографика) -->
             <div class="lg:w-1/4 lg:border-l lg:border-gray-200 lg:pl-12 flex flex-col mt-12 lg:mt-0">
-                <div class="flex items-center justify-between border-b-2 border-vniro-cyan pb-4 mb-10">
-                    <h3 class="text-xs font-extrabold uppercase tracking-widest text-vniro-dark">Календарь событий</h3>
+                <div class="flex items-center justify-between border-b-2 border-[#00E5FF] pb-4 mb-10">
+                    <h3 class="text-xs font-extrabold uppercase tracking-widest text-[#021E35]">Календарь событий</h3>
                 </div>
 
                 <div class="mb-10 group cursor-pointer relative">
-                    <div class="absolute -left-12 w-1 h-full bg-vniro-cyan scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300 hidden lg:block"></div>
+                    <div class="absolute -left-12 w-1 h-full bg-[#00E5FF] scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300 hidden lg:block"></div>
                     <div class="flex items-baseline gap-3 mb-2">
-                        <span class="text-4xl font-extrabold text-vniro-dark tracking-tighter group-hover:text-vniro-cyan transition-colors">15</span>
+                        <span class="text-4xl font-extrabold text-[#021E35] tracking-tighter group-hover:text-[#00E5FF] transition-colors">15</span>
                         <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">дек</span>
                     </div>
-                    <span class="text-[9px] font-bold text-vniro-cyan uppercase tracking-wider block mb-2">Совещание</span>
-                    <h4 class="font-bold text-sm leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">Заседание комиссий по нормам вылова для коренных малочисленных народов</h4>
+                    <span class="text-[9px] font-bold text-[#00E5FF] uppercase tracking-wider block mb-2">Совещание</span>
+                    <h4 class="font-bold text-sm leading-snug text-[#021E35] group-hover:text-[#00E5FF] transition-colors">Заседание комиссий по нормам вылова для коренных малочисленных народов</h4>
                 </div>
 
                 <div class="mb-10 group cursor-pointer relative">
-                    <div class="absolute -left-12 w-1 h-full bg-vniro-cyan scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300 hidden lg:block"></div>
+                    <div class="absolute -left-12 w-1 h-full bg-[#00E5FF] scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300 hidden lg:block"></div>
                     <div class="flex items-baseline gap-3 mb-2">
-                        <span class="text-4xl font-extrabold text-vniro-dark tracking-tighter group-hover:text-vniro-cyan transition-colors">20</span>
+                        <span class="text-4xl font-extrabold text-[#021E35] tracking-tighter group-hover:text-[#00E5FF] transition-colors">20</span>
                         <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">дек</span>
                     </div>
-                    <span class="text-[9px] font-bold text-vniro-cyan uppercase tracking-wider block mb-2">Конференция</span>
-                    <h4 class="font-bold text-sm leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">Конференция по состоянию популяции тихоокеанского моржа</h4>
+                    <span class="text-[9px] font-bold text-[#00E5FF] uppercase tracking-wider block mb-2">Конференция</span>
+                    <h4 class="font-bold text-sm leading-snug text-[#021E35] group-hover:text-[#00E5FF] transition-colors">Конференция по состоянию популяции тихоокеанского моржа</h4>
                 </div>
 
-                <a href="#" class="mt-auto pt-6 border-t border-gray-100 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-vniro-cyan transition-colors flex items-center group">
+                <a href="#" class="mt-auto pt-6 border-t border-gray-100 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-[#00E5FF] transition-colors flex items-center group">
                     Все события <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </a>
             </div>
@@ -739,18 +834,18 @@
     <section class="max-w-[1400px] mx-auto px-6 mb-48">
         <div class="flex flex-col lg:flex-row gap-16">
             <div class="lg:w-1/3 flex flex-col justify-center">
-                <span class="text-xs font-bold tracking-[0.2em] text-vniro-cyan uppercase block mb-4">География исследований</span>
-                <h2 class="text-5xl font-extrabold mb-8 text-vniro-dark uppercase leading-none">Филиалы<br>ВНИРО</h2>
+                <span class="text-xs font-bold tracking-[0.2em] text-[#00E5FF] uppercase block mb-4">География исследований</span>
+                <h2 class="text-5xl font-extrabold mb-8 text-[#021E35] uppercase leading-none">Филиалы<br>ВНИРО</h2>
                 <p class="text-gray-500 mb-12 text-xl leading-relaxed border-l-4 border-gray-200 pl-6">Выберите бассейн в списке или найдите нужный регион на карте.</p>
 
                 <div class="relative border-2 border-vniro-dark">
-                    <select class="w-full appearance-none bg-white p-6 pr-16 text-sm font-bold uppercase tracking-wider outline-none text-vniro-dark cursor-pointer rounded-none">
+                    <select class="w-full appearance-none bg-white p-6 pr-16 text-sm font-bold uppercase tracking-wider outline-none text-[#021E35] cursor-pointer rounded-none">
                         <option>Все филиалы (29)</option>
                         <option>Дальневосточный бассейн</option>
                         <option>Волжско-Каспийский бассейн</option>
                     </select>
                     <div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none">
-                        <svg class="w-5 h-5 text-vniro-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M19 9l-7 7-7-7"></path></svg>
+                        <svg class="w-5 h-5 text-[#021E35]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M19 9l-7 7-7-7"></path></svg>
                     </div>
                 </div>
             </div>
@@ -758,32 +853,32 @@
             <div class="lg:w-2/3 bg-gray-50 border border-gray-200 p-4 relative min-h-[600px] shadow-inner">
                 <div class="absolute inset-4 bg-placeholder opacity-40"></div>
                 <div class="absolute top-[40%] left-[30%] group cursor-pointer z-10">
-                    <div class="w-5 h-5 bg-vniro-cyan border-2 border-white shadow-[0_0_20px_#00E5FF] absolute top-0 left-0 group-hover:scale-150 transition-transform"></div>
-                    <div class="w-5 h-5 rounded-full border border-vniro-cyan absolute top-0 left-0 animate-ping opacity-60"></div>
+                    <div class="w-5 h-5 bg-[#00E5FF] border-2 border-white shadow-[0_0_20px_#00E5FF] absolute top-0 left-0 group-hover:scale-150 transition-transform"></div>
+                    <div class="w-5 h-5 rounded-full border border-[#00E5FF] absolute top-0 left-0 animate-ping opacity-60"></div>
                 </div>
-                <div class="absolute top-[60%] left-[60%] w-4 h-4 bg-vniro-dark border border-white cursor-pointer hover:bg-vniro-cyan shadow-lg transition-colors z-10"></div>
-                <div class="absolute top-[30%] left-[70%] w-4 h-4 bg-vniro-dark border border-white cursor-pointer hover:bg-vniro-cyan shadow-lg transition-colors z-10"></div>
+                <div class="absolute top-[60%] left-[60%] w-4 h-4 bg-vniro-dark border border-white cursor-pointer hover:bg-[#00E5FF] shadow-lg transition-colors z-10"></div>
+                <div class="absolute top-[30%] left-[70%] w-4 h-4 bg-vniro-dark border border-white cursor-pointer hover:bg-[#00E5FF] shadow-lg transition-colors z-10"></div>
             </div>
         </div>
     </section>
 
     <section class="bg-vniro-dark text-white pt-32 pb-40 border-t border-white/10">
         <div class="max-w-[1400px] mx-auto px-6">
-            <span class="text-xs font-bold tracking-[0.2em] text-vniro-cyan uppercase block mb-6">ВНИРО в кадре</span>
+            <span class="text-xs font-bold tracking-[0.2em] text-[#00E5FF] uppercase block mb-6">ВНИРО в кадре</span>
             <h2 class="text-5xl font-extrabold mb-20 uppercase tracking-tight">Фото и видео</h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
                 <div class="group cursor-pointer">
                     <div class="flex justify-between items-center mb-8 border-b border-white/20 pb-6">
                         <span class="text-[10px] font-bold tracking-widest text-white uppercase bg-white/10 px-4 py-2">Фото</span>
-                        <span class="text-[10px] font-bold tracking-widest text-vniro-cyan uppercase group-hover:text-white transition-colors">Смотреть все →</span>
+                        <span class="text-[10px] font-bold tracking-widest text-[#00E5FF] uppercase group-hover:text-white transition-colors">Смотреть все →</span>
                     </div>
 
                     <div class="js-smart-image relative aspect-video overflow-hidden border border-white/10 mb-8 bg-cover bg-center transition-all duration-1000 ease-out group-hover:scale-105 brightness-[1.08] contrast-[1.05]" style="background-image: url('images/7418ed7799fa2ae466a00adefbef5112_M.jpg');">
                                                 
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-[0.08]0 transition-opacity bg-vniro-dark/50 backdrop-blur-sm">
-                            <div class="w-20 h-20 bg-vniro-cyan flex items-center justify-center">
-                                <svg class="w-8 h-8 text-vniro-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            <div class="w-20 h-20 bg-[#00E5FF] flex items-center justify-center">
+                                <svg class="w-8 h-8 text-[#021E35]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                             </div>
                         </div>
                     </div>
@@ -794,14 +889,14 @@
                 <div class="group cursor-pointer">
                     <div class="flex justify-between items-center mb-8 border-b border-white/20 pb-6">
                         <span class="text-[10px] font-bold tracking-widest text-white uppercase bg-white/10 px-4 py-2">Видео</span>
-                        <span class="text-[10px] font-bold tracking-widest text-vniro-cyan uppercase group-hover:text-white transition-colors">Смотреть все →</span>
+                        <span class="text-[10px] font-bold tracking-widest text-[#00E5FF] uppercase group-hover:text-white transition-colors">Смотреть все →</span>
                     </div>
 
                     <div class="js-smart-image relative aspect-video overflow-hidden border border-white/10 mb-8 bg-cover bg-center transition-all duration-1000 ease-out group-hover:scale-105 brightness-[1.08] contrast-[1.05]" style="background-image: url('images/6d58363d65a2f0058e0ca6157cc957e9_M.jpg');">
                                                 
                         <div class="absolute inset-0 flex items-center justify-center relative z-20">
-                            <div class="w-24 h-24 bg-vniro-dark border-2 border-white group-hover:bg-vniro-cyan group-hover:border-vniro-cyan flex items-center justify-center transition-colors shadow-2xl">
-                                <svg class="w-10 h-10 text-white group-hover:text-vniro-dark ml-2 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                            <div class="w-24 h-24 bg-vniro-dark border-2 border-white group-hover:bg-[#00E5FF] group-hover:border-[#00E5FF] flex items-center justify-center transition-colors shadow-2xl">
+                                <svg class="w-10 h-10 text-white group-hover:text-[#021E35] ml-2 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
                             </div>
                         </div>
                     </div>
@@ -813,7 +908,7 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-[#050C17] text-white pt-32 pb-16 border-t-4 border-vniro-cyan">
+    <footer class="bg-[#050C17] text-white pt-32 pb-16 border-t-4 border-[#00E5FF]">
         <div class="max-w-[1400px] mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
                 <!-- Логотип -->
@@ -824,18 +919,18 @@
 
                 <!-- Контакты -->
                 <div class="col-span-1 md:col-span-3 border-t border-white/10 pt-8">
-                    <h4 class="text-[10px] font-bold text-vniro-cyan tracking-widest uppercase mb-8">Контакты</h4>
+                    <h4 class="text-[10px] font-bold text-[#00E5FF] tracking-widest uppercase mb-8">Контакты</h4>
                     <address class="not-italic text-sm text-gray-300 space-y-5">
                         <p>105187, г. Москва,<br>Окружной проезд, 19</p>
                         <p class="font-mono text-white font-bold tracking-wider text-base">+7 (499) 264-93-87</p>
-                        <p class="hover:text-vniro-cyan transition-colors cursor-pointer">vniro@vniro.ru</p>
+                        <p class="hover:text-[#00E5FF] transition-colors cursor-pointer">vniro@vniro.ru</p>
                     </address>
                 </div>
 
                 <!-- Меню -->
                 <div class="col-span-1 md:col-span-5 border-t border-white/10 pt-8 flex flex-col md:flex-row gap-16">
                     <div class="flex-1">
-                        <h4 class="text-[10px] font-bold text-vniro-cyan tracking-widest uppercase mb-8">Закупки и контроль</h4>
+                        <h4 class="text-[10px] font-bold text-[#00E5FF] tracking-widest uppercase mb-8">Закупки и контроль</h4>
                         <ul class="text-sm space-y-5 text-gray-400 font-semibold">
                             <li><a href="#" class="hover:text-white transition-colors">Закупки</a></li>
                             <li><a href="#" class="hover:text-white transition-colors">Противодействие коррупции</a></li>
@@ -843,7 +938,7 @@
                         </ul>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-[10px] font-bold text-vniro-cyan tracking-widest uppercase mb-8">Соцсети</h4>
+                        <h4 class="text-[10px] font-bold text-[#00E5FF] tracking-widest uppercase mb-8">Соцсети</h4>
                         <ul class="text-sm space-y-5 text-gray-400 font-semibold">
                             <li><a href="#" class="hover:text-white transition-colors">ВКонтакте</a></li>
                             <li><a href="#" class="hover:text-white transition-colors">RuTube</a></li>
