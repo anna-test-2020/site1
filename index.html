@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВНИРО - Полный макет (Одобренный)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; background-color: #ffffff; color: #0A192F; }
+        * { border-radius: 0 !important; }
+
+        .bg-vniro-dark { background-color: #0A192F; }
+        .bg-vniro-cyan { background-color: #00E5FF; }
+        .text-vniro-cyan { color: #00E5FF; }
+        .border-vniro-cyan { border-color: #00E5FF; }
+
+        /* Легкая заглушка вместо тяжелого Base64 */
+        .bg-placeholder {
+            background-color: #e2e8f0;
+            position: relative;
+        }
+        .bg-placeholder::after {
+            content: "Фото";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #94a3b8;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 800;
+        }
+
+        .bg-placeholder-bw {
+            background-color: #cbd5e1;
+            position: relative;
+            transition: background-color 0.5s ease;
+        }
+        .group:hover .bg-placeholder-bw { background-color: #e2e8f0; }
+
+        .hairline-grid { display: grid; gap: 1px; background-color: #E2E8F0; border: 1px solid #E2E8F0; }
+        .hairline-grid > div { background-color: #ffffff; }
+
+        .giant-number {
+            font-size: 10rem;
+            line-height: 0.8;
+            color: #F1F5F9;
+            position: absolute;
+            bottom: -1rem;
+            right: -1rem;
+            z-index: 0;
+            font-weight: 800;
+            pointer-events: none;
+        }
+
+        .radar-circle {
+            position: absolute;
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            border-radius: 50% !important;
+            pointer-events: none;
+        }
+    
+        /* ==========================================================================
+           BEM BLOCK: CATALOG (Информация и сервисы)
+           ========================================================================== */
+
+        .catalog {
+            max-width: 1400px;
+            margin: 0 auto 12rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .catalog__layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+
+        @media (min-width: 1024px) {
+            .catalog__layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+        }
+
+        /* --- Sidebar (Левое меню) --- */
+        .catalog__sidebar {
+            background-color: #0A192F;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            height: 100%;
+        }
+
+        .catalog__sidebar-decor {
+            position: absolute;
+            bottom: -8rem;
+            left: -8rem;
+            width: 24rem;
+            height: 24rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .catalog__header {
+            padding: 3rem 3rem 2rem 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .catalog__subtitle {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 1rem;
+            line-height: 1;
+            color: #00E5FF;
+        }
+
+        .catalog__subtitle--dark {
+            color: #9ca3af;
+        }
+
+        .catalog__title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 1;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .catalog__title--dark {
+            color: #0A192F;
+        }
+
+        /* --- Menu List --- */
+        .catalog__menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid #1f2937;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .catalog__menu-item {
+            border-bottom: 1px solid #1f2937;
+        }
+
+        .catalog__menu-link {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem 3rem;
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .catalog__menu-link:hover {
+            color: #00E5FF;
+        }
+
+        .catalog__menu-link--active {
+            color: #00E5FF;
+        }
+
+        .catalog__menu-icon {
+            display: block;
+            width: 0.5rem;
+            height: 0.5rem;
+            margin-right: 1.25rem;
+            flex-shrink: 0;
+            border: 1px solid #4b5563;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .catalog__menu-link--active .catalog__menu-icon {
+            background-color: #00E5FF;
+            border-color: #00E5FF;
+        }
+
+        /* --- Content Area (Правая часть) --- */
+        .catalog__content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 1024px) {
+            .catalog__content {
+                grid-column: span 3 / span 3;
+            }
+        }
+
+        /* --- Grid (Сетка карточек) --- */
+        .catalog__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background-color: #E2E8F0;
+            border-top: 1px solid #E2E8F0;
+            flex: 1;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .catalog__grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .catalog__grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        /* --- Card (Карточка) --- */
+        .catalog__card {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border-top: 2px solid transparent;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .catalog__card:hover {
+            border-color: #00E5FF;
+        }
+
+        .catalog__card-bg-number {
+            font-size: 10rem;
+            line-height: 0.8;
+            color: #F1F5F9;
+            position: absolute;
+            bottom: -1rem;
+            right: -1rem;
+            z-index: 0;
+            font-weight: 800;
+            pointer-events: none;
+            transition: transform 0.5s ease;
+        }
+
+        .catalog__card:hover .catalog__card-bg-number {
+            transform: translateY(-1.5rem);
+        }
+
+        .catalog__card-inner {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .catalog__card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 0 2rem 0;
+            color: #0A192F;
+        }
+
+        .catalog__card-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.25rem 0;
+            font-size: 0.875rem;
+            color: #4b5563;
+            font-weight: 500;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .catalog__card-list-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .catalog__card-list-icon {
+            color: #00E5FF;
+            font-family: monospace;
+            margin-right: 1rem;
+            font-weight: 700;
+        }
+
+        .catalog__card-action {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            color: #0A192F;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .catalog__card:hover .catalog__card-action {
+            color: #00E5FF;
+        }
+
+        .catalog__card-action svg {
+            width: 1rem;
+            height: 1rem;
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .catalog__card:hover .catalog__card-action svg {
+            transform: translateX(0.25rem);
+        }
+</style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- HERO SECTION (APP 1) -->
+    <section class="bg-vniro-dark text-white relative min-h-[90vh] flex flex-col justify-between overflow-hidden">
+
+        <div class="radar-circle w-[600px] h-[600px] right-[-100px] top-[-100px]"></div>
+        <div class="radar-circle w-[900px] h-[900px] right-[-250px] top-[-250px]"></div>
+        <div class="radar-circle w-[1200px] h-[1200px] right-[-400px] top-[-400px]"></div>
+
+        <nav class="border-b border-white/10 relative z-20">
+            <div class="max-w-[1400px] mx-auto px-6 h-24 flex items-center justify-between">
+                <div class="text-3xl font-extrabold tracking-tighter text-white uppercase">ВНИРО</div>
+                <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-widest text-gray-300">
+                    <a href="#" class="hover:text-vniro-cyan transition-colors">Об институте</a>
+                    <a href="#" class="hover:text-vniro-cyan transition-colors">Наука</a>
+                    <a href="#" class="hover:text-vniro-cyan transition-colors">Филиалы</a>
+                    <a href="#" class="hover:text-vniro-cyan transition-colors">Услуги</a>
+                    <a href="#" class="hover:text-vniro-cyan transition-colors">Пресс-центр</a>
+                </div>
+                <div class="flex space-x-4">
+                    <button class="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-vniro-cyan hover:text-vniro-cyan transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-[1400px] mx-auto px-6 flex-1 flex flex-col justify-center relative z-20 w-full pt-16 pb-48">
+            <div class="max-w-4xl">
+                <div class="flex items-center mb-8">
+                    <div class="w-16 h-px bg-vniro-cyan mr-6"></div>
+                    <span class="text-sm uppercase tracking-[0.3em] text-vniro-cyan font-bold">Государственный научный центр РФ</span>
+                </div>
+
+                <h1 class="text-7xl md:text-9xl font-extrabold uppercase tracking-tighter mb-10 leading-none">ВНИРО</h1>
+
+                <p class="text-2xl md:text-3xl font-light text-gray-300 border-l-4 border-vniro-cyan pl-8 mb-16 leading-relaxed">
+                    Исследования, экспертиза и инновации<br>для сохранения водных биоресурсов России
+                </p>
+
+                <a href="#" class="inline-flex items-center justify-center px-12 py-6 bg-transparent border-2 border-white hover:bg-vniro-cyan hover:border-vniro-cyan hover:text-vniro-dark font-bold text-sm uppercase tracking-widest transition-all duration-300">
+                    Узнать больше
+                    <svg class="w-6 h-6 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТЕЛО САЙТА (APP 2) -->
+
+    <section class="max-w-[1400px] mx-auto px-6 -mt-24 relative z-30 mb-40">
+        <div class="bg-white shadow-[0_30px_60px_rgba(0,0,0,0.1)] flex flex-col md:flex-row border-t-4 border-vniro-cyan">
+            <div class="p-10 md:w-1/3 border-b md:border-b-0 md:border-r border-gray-200 bg-gray-50 flex flex-col justify-center">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase block mb-4">Ближайшая конференция</span>
+                <div class="text-4xl font-extrabold text-vniro-dark">21 марта 2026</div>
+            </div>
+            <div class="p-10 md:w-2/3 flex flex-col md:flex-row items-start md:items-center justify-between">
+                <p class="text-xl font-bold text-vniro-dark leading-snug md:pr-10">Современные методы оценки и рационального использования водных биологических ресурсов</p>
+                <a href="#" class="mt-6 md:mt-0 whitespace-nowrap text-xs font-bold uppercase tracking-widest text-vniro-cyan border-b-2 border-vniro-cyan pb-1 hover:text-vniro-dark hover:border-vniro-dark transition-colors">
+                    Подробнее
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ВОДЯНОЙ ЗНАК (МЕЖДУ СЕКЦИЯМИ) -->
+    <div class="relative w-full max-w-[1400px] mx-auto h-0 pointer-events-none z-[-1]">
+        <!-- Здесь должна быть профессиональная ИЛЛЮСТРАЦИЯ КОРАБЛЯ от вашего дизайнера -->
+        <!-- <img src="images/professional_ship_illustration.png" class="absolute -top-[150px] right-0 w-[400px] opacity-80" /> -->
+
+        <!-- Обязательные профессиональные ИЗОБАРЫ -->
+        <div class="absolute -top-[96px] -right-[10vw] w-[800px] h-[800px] -translate-y-1/2 opacity-[0.08]" style="mask-image: radial-gradient(circle, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 80%); -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 70%);">
+            <img src="images/premium_isobars_1.svg" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-48">
+        <!-- ПЯТНО 1: Сонар / Радар -->
+        <div class="absolute -right-[20vw] -top-[200px] w-[70vw] h-[70vw] max-w-[800px] max-h-[800px] pointer-events-none opacity-[0.04] z-[-1]" style="mask-image: radial-gradient(circle, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 65%); -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 65%);">
+            <img src="images/bg_sonar.svg" class="w-full h-full object-contain">
+        </div>
+
+        <div class="flex flex-col lg:flex-row relative items-center">
+            <div class="lg:w-2/3 w-full h-[600px] bg-cover bg-center z-0 border border-gray-200 shadow-lg relative js-smart-image brightness-[1.08] contrast-[1.05]" style="background-image: url('images/20261204_5.jpg');">
+                    <!-- Элементы управления слайдером -->
+                    <div class="absolute bottom-0 left-0 bg-vniro-dark text-white flex z-20 shadow-[10px_-10px_30px_rgba(0,0,0,0.1)]">
+                        <!-- Кнопка Назад -->
+                        <button class="w-16 h-16 flex items-center justify-center border-r border-gray-700 hover:bg-vniro-cyan hover:text-vniro-dark transition-colors group focus:outline-none cursor-pointer">
+                            <svg class="w-6 h-6 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Индикатор / Пагинация -->
+                        <div class="px-8 flex items-center justify-center font-mono text-sm tracking-widest select-none">
+                            <span class="text-vniro-cyan font-bold">01</span>
+                            <span class="text-gray-600 mx-3">/</span>
+                            <span class="text-gray-400 font-medium">04</span>
+                        </div>
+
+                        <!-- Кнопка Вперед -->
+                        <button class="w-16 h-16 flex items-center justify-center border-l border-gray-700 hover:bg-vniro-cyan hover:text-vniro-dark transition-colors group focus:outline-none cursor-pointer">
+                            <svg class="w-6 h-6 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            <div class="lg:w-5/12 lg:-ml-32 lg:mt-24 bg-white p-12 z-10 border border-gray-100 shadow-[0_30px_60px_rgba(10,25,47,0.12)] flex flex-col justify-center">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-px bg-vniro-cyan mr-4"></div>
+                    <span class="text-[10px] font-bold tracking-[0.2em] text-gray-500 uppercase">04 декабря 2026</span>
+                </div>
+                <h2 class="text-3xl font-extrabold leading-[1.3] mb-10 text-vniro-dark tracking-tight">
+                    Визит руководства Росрыболовства и ВНИРО на Невский ССЗ: ход строительства научно-исследовательских судов проекта 17050
+</h2>
+                <a href="#" class="inline-flex items-center justify-center border-2 border-vniro-dark px-10 py-5 font-bold text-xs uppercase tracking-widest hover:bg-vniro-dark hover:text-white transition-colors w-max">
+                    Узнать больше 
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ВОДЯНОЙ ЗНАК (МЕЖДУ СЕКЦИЯМИ) -->
+    <div class="relative w-full max-w-[1400px] mx-auto h-0 pointer-events-none z-[-1]">
+        <!-- Здесь должна быть профессиональная ИЛЛЮСТРАЦИЯ РЫБ от вашего дизайнера -->
+        <!-- <img src="images/professional_fish_illustration.png" class="absolute -top-[100px] left-10 w-[300px] opacity-80" /> -->
+
+        <!-- Обязательные профессиональные ИЗОБАРЫ -->
+        <div class="absolute -top-[96px] -left-[10vw] w-[800px] h-[800px] -translate-y-1/2 opacity-[0.08]" style="mask-image: radial-gradient(circle, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 80%); -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 70%);">
+            <img src="images/premium_isobars_2.svg" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-48">
+        <!-- ПЯТНО 2: Батиметрия -->
+        <div class="absolute -left-[30vw] -top-[100px] w-[80vw] h-[80vw] max-w-[1000px] max-h-[1000px] pointer-events-none opacity-[0.08] z-[-1]" style="mask-image: radial-gradient(circle, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 65%); -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 65%);">
+            <img src="images/bg_isobars.svg" class="w-full h-full object-contain transform -rotate-12">
+        </div>
+
+        <!-- Заголовок секции -->
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <span class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase block mb-4 flex items-center">
+                    <span class="w-8 h-px bg-vniro-cyan mr-4 inline-block"></span>Пресс-центр
+                </span>
+                <h2 class="text-5xl font-extrabold text-vniro-dark tracking-tight">Новости и события</h2>
+            </div>
+            <a href="#" class="hidden md:flex text-xs font-bold uppercase tracking-widest text-vniro-dark hover:text-vniro-cyan transition-colors items-center group pb-2 border-b-2 border-transparent hover:border-vniro-cyan">
+                Все новости <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-16">
+
+            <!-- Новости (Журнальная верстка без рамок) -->
+            <div class="lg:w-3/4 grid grid-cols-1 md:grid-cols-3 gap-12">
+
+                <!-- Новость 1 -->
+                <a href="#" class="group block">
+                    <div class="relative h-[260px] mb-6 overflow-hidden bg-gray-100">
+                        <div class="js-smart-image w-full h-full absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-1000 ease-out brightness-[1.08] contrast-[1.05]" style="background-image: url('images/b47fe44fe9d74ec46d4bf4cd65c39579_M.jpg');"></div>
+                        <div class="absolute inset-0 bg-vniro-dark/0 group-hover:bg-vniro-dark/5 transition-colors duration-500"></div>
+                    </div>
+                    <div class="border-t-2 border-vniro-dark pt-4 mb-4 flex justify-between items-start">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-vniro-dark group-hover:text-vniro-cyan transition-colors">Аквакультура</span>
+                        <time class="text-[10px] text-gray-400 font-mono">10.12.2026</time>
+                    </div>
+                    <h3 class="text-lg font-bold leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">Итоги и перспективы аквакультуры: совещание Минсельхоза Карелии</h3>
+                </a>
+
+                <!-- Новость 2 -->
+                <a href="#" class="group block">
+                    <div class="relative h-[260px] mb-6 overflow-hidden bg-gray-100">
+                        <div class="js-smart-image w-full h-full absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-1000 ease-out brightness-[1.08] contrast-[1.05]" style="background-image: url('images/752e33005076b49d0b758a2dd931331c_M.jpg');"></div>
+                        <div class="absolute inset-0 bg-vniro-dark/0 group-hover:bg-vniro-dark/5 transition-colors duration-500"></div>
+                    </div>
+                    <div class="border-t-2 border-vniro-dark pt-4 mb-4 flex justify-between items-start">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-vniro-dark group-hover:text-vniro-cyan transition-colors">Издания</span>
+                        <time class="text-[10px] text-gray-400 font-mono">09.12.2026</time>
+                    </div>
+                    <h3 class="text-lg font-bold leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">97-й выпуск сборника «Актуальные вопросы пресноводной аквакультуры»</h3>
+                </a>
+
+                <!-- Новость 3 -->
+                <a href="#" class="group block">
+                    <div class="relative h-[260px] mb-6 overflow-hidden bg-gray-100">
+                        <div class="js-smart-image w-full h-full absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-1000 ease-out brightness-[1.08] contrast-[1.05]" style="background-image: url('images/e36f47bb6f00a3e1f4ed1b90e52448cb_M.jpg');"></div>
+                        <div class="absolute inset-0 bg-vniro-dark/0 group-hover:bg-vniro-dark/5 transition-colors duration-500"></div>
+                    </div>
+                    <div class="border-t-2 border-vniro-dark pt-4 mb-4 flex justify-between items-start">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-vniro-dark group-hover:text-vniro-cyan transition-colors">Экспедиции</span>
+                        <time class="text-[10px] text-gray-400 font-mono">08.12.2026</time>
+                    </div>
+                    <h3 class="text-lg font-bold leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">Экспедиции ТИНРО: оценка запасов промысловых видов крабов на Дальнем Востоке</h3>
+                </a>
+            </div>
+
+            <!-- Календарь (Типографика) -->
+            <div class="lg:w-1/4 lg:border-l lg:border-gray-200 lg:pl-12 flex flex-col mt-12 lg:mt-0">
+                <div class="flex items-center justify-between border-b-2 border-vniro-cyan pb-4 mb-10">
+                    <h3 class="text-xs font-extrabold uppercase tracking-widest text-vniro-dark">Календарь событий</h3>
+                </div>
+
+                <div class="mb-10 group cursor-pointer relative">
+                    <div class="absolute -left-12 w-1 h-full bg-vniro-cyan scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300 hidden lg:block"></div>
+                    <div class="flex items-baseline gap-3 mb-2">
+                        <span class="text-4xl font-extrabold text-vniro-dark tracking-tighter group-hover:text-vniro-cyan transition-colors">15</span>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">дек</span>
+                    </div>
+                    <span class="text-[9px] font-bold text-vniro-cyan uppercase tracking-wider block mb-2">Совещание</span>
+                    <h4 class="font-bold text-sm leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">Заседание комиссий по нормам вылова для коренных малочисленных народов</h4>
+                </div>
+
+                <div class="mb-10 group cursor-pointer relative">
+                    <div class="absolute -left-12 w-1 h-full bg-vniro-cyan scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300 hidden lg:block"></div>
+                    <div class="flex items-baseline gap-3 mb-2">
+                        <span class="text-4xl font-extrabold text-vniro-dark tracking-tighter group-hover:text-vniro-cyan transition-colors">20</span>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">дек</span>
+                    </div>
+                    <span class="text-[9px] font-bold text-vniro-cyan uppercase tracking-wider block mb-2">Конференция</span>
+                    <h4 class="font-bold text-sm leading-snug text-vniro-dark group-hover:text-vniro-cyan transition-colors">Конференция по состоянию популяции тихоокеанского моржа</h4>
+                </div>
+
+                <a href="#" class="mt-auto pt-6 border-t border-gray-100 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-vniro-cyan transition-colors flex items-center group">
+                    Все события <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ВОДЯНОЙ ЗНАК (МЕЖДУ СЕКЦИЯМИ) -->
+    <div class="relative w-full max-w-[1400px] mx-auto h-0 pointer-events-none z-[-1]">
+        <!-- Обязательные профессиональные ИЗОБАРЫ -->
+        <div class="absolute -top-[96px] -right-[15vw] w-[900px] h-[900px] -translate-y-1/2 opacity-[0.08]" style="mask-image: radial-gradient(circle, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 80%); -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 70%);">
+            <img src="images/premium_isobars_3.svg" class="w-full h-full object-contain transform rotate-12">
+        </div>
+    </div>
+
+    
+    <!-- КАТАЛОГ (ПЕРЕВЕРСТАН ПО БЭМ) -->
+    
+    <!-- ВОДЯНОЙ ЗНАК (МЕЖДУ СЕКЦИЯМИ) -->
+    <div class="relative w-full max-w-[1400px] mx-auto h-0 pointer-events-none z-[-1]">
+        <!-- Обязательные профессиональные ИЗОБАРЫ -->
+        <div class="absolute -top-[96px] -right-[15vw] w-[900px] h-[900px] -translate-y-1/2 opacity-[0.08]" style="mask-image: radial-gradient(circle, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 80%); -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 70%);">
+            <img src="images/premium_isobars_3.svg" class="w-full h-full object-contain transform rotate-12">
+        </div>
+    </div>
+
+    <section class="catalog relative">
+
+        
+
+        <div class="catalog__layout grid-cols-1 lg:grid-cols-4">
+
+            <!-- Левое меню (1 колонка) -->
+            <aside class="catalog__sidebar h-full">
+                <div class="catalog__sidebar-decor"></div>
+
+                <div class="catalog__header">
+                    <span class="catalog__subtitle">Публикации</span>
+                    <h3 class="catalog__title">Журналы</h3>
+                </div>
+
+                <ul class="catalog__menu flex flex-col h-full">
+                    <li class="catalog__menu-item">
+                        <a href="#" class="catalog__menu-link catalog__menu-link--active">
+                            <span class="catalog__menu-icon"></span> Труды ВНИРО
+                        </a>
+                    </li>
+                    <li class="catalog__menu-item">
+                        <a href="#" class="catalog__menu-link">
+                            <span class="catalog__menu-icon"></span> Вопросы рыболовства
+                        </a>
+                    </li>
+                    <li class="catalog__menu-item">
+                        <a href="#" class="catalog__menu-link">
+                            <span class="catalog__menu-icon"></span> Вопросы промысловой океанологии
+                        </a>
+                    </li>
+                    <li class="catalog__menu-item">
+                        <a href="#" class="catalog__menu-link">
+                            <span class="catalog__menu-icon"></span> Исследования водных биоресурсов Камчатки
+                        </a>
+                    </li>
+                    <li class="catalog__menu-item">
+                        <a href="#" class="catalog__menu-link">
+                            <span class="catalog__menu-icon"></span> Правила оформления и подачи статей
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Правая часть (3 колонки) -->
+            <div class="catalog__content">
+
+                <div class="catalog__header">
+                    <span class="catalog__subtitle catalog__subtitle--dark">Каталог ресурсов</span>
+                    <h2 class="catalog__title catalog__title--dark">Информация и сервисы</h2>
+                </div>
+
+                <div class="catalog__grid">
+
+                    <!-- Карточка 01 -->
+                    <article class="catalog__card">
+                        <div class="catalog__card-bg-number">01</div>
+                        <div class="catalog__card-inner">
+                            <h4 class="catalog__card-title">Разработки и услуги</h4>
+                            <ul class="catalog__card-list">
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Рыбозащитные устройства</li>
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Проектирование УЗВ</li>
+                            </ul>
+                            <a href="#" class="catalog__card-action">
+                                Подробнее 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 02 -->
+                    <article class="catalog__card">
+                        <div class="catalog__card-bg-number">02</div>
+                        <div class="catalog__card-inner">
+                            <h4 class="catalog__card-title">Издательство</h4>
+                            <ul class="catalog__card-list">
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Книги и монографии</li>
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Справочники и атласы</li>
+                            </ul>
+                            <a href="#" class="catalog__card-action">
+                                В библиотеку 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 03 -->
+                    <article class="catalog__card">
+                        <div class="catalog__card-bg-number">03</div>
+                        <div class="catalog__card-inner">
+                            <h4 class="catalog__card-title">Научные данные</h4>
+                            <ul class="catalog__card-list">
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Реестр экспедиций</li>
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> База гидробионтов</li>
+                            </ul>
+                            <a href="#" class="catalog__card-action">
+                                Открыть базы 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 04 -->
+                    <article class="catalog__card">
+                        <div class="catalog__card-bg-number">04</div>
+                        <div class="catalog__card-inner">
+                            <h4 class="catalog__card-title">Образование</h4>
+                            <ul class="catalog__card-list">
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Аспирантура ВНИРО</li>
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Программы повышения квалификации</li>
+                            </ul>
+                            <a href="#" class="catalog__card-action">
+                                Поступить 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 05 -->
+                    <article class="catalog__card">
+                        <div class="catalog__card-bg-number">05</div>
+                        <div class="catalog__card-inner">
+                            <h4 class="catalog__card-title">Аналитика</h4>
+                            <ul class="catalog__card-list">
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Состояние запасов ВБР</li>
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Прогнозы вылова</li>
+                            </ul>
+                            <a href="#" class="catalog__card-action">
+                                Скачать отчеты 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 06 -->
+                    <article class="catalog__card">
+                        <div class="catalog__card-bg-number">06</div>
+                        <div class="catalog__card-inner">
+                            <h4 class="catalog__card-title">Пресс-центр</h4>
+                            <ul class="catalog__card-list">
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Медиа-кит</li>
+                                <li class="catalog__card-list-item"><span class="catalog__card-list-icon">/</span> Запросы для СМИ</li>
+                            </ul>
+                            <a href="#" class="catalog__card-action">
+                                Контакты 
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-48">
+        <div class="flex flex-col lg:flex-row gap-16">
+            <div class="lg:w-1/3 flex flex-col justify-center">
+                <span class="text-xs font-bold tracking-[0.2em] text-vniro-cyan uppercase block mb-4">География исследований</span>
+                <h2 class="text-5xl font-extrabold mb-8 text-vniro-dark uppercase leading-none">Филиалы<br>ВНИРО</h2>
+                <p class="text-gray-500 mb-12 text-xl leading-relaxed border-l-4 border-gray-200 pl-6">Выберите бассейн в списке или найдите нужный регион на карте.</p>
+
+                <div class="relative border-2 border-vniro-dark">
+                    <select class="w-full appearance-none bg-white p-6 pr-16 text-sm font-bold uppercase tracking-wider outline-none text-vniro-dark cursor-pointer rounded-none">
+                        <option>Все филиалы (29)</option>
+                        <option>Дальневосточный бассейн</option>
+                        <option>Волжско-Каспийский бассейн</option>
+                    </select>
+                    <div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none">
+                        <svg class="w-5 h-5 text-vniro-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-2/3 bg-gray-50 border border-gray-200 p-4 relative min-h-[600px] shadow-inner">
+                <div class="absolute inset-4 bg-placeholder opacity-40"></div>
+                <div class="absolute top-[40%] left-[30%] group cursor-pointer z-10">
+                    <div class="w-5 h-5 bg-vniro-cyan border-2 border-white shadow-[0_0_20px_#00E5FF] absolute top-0 left-0 group-hover:scale-150 transition-transform"></div>
+                    <div class="w-5 h-5 rounded-full border border-vniro-cyan absolute top-0 left-0 animate-ping opacity-60"></div>
+                </div>
+                <div class="absolute top-[60%] left-[60%] w-4 h-4 bg-vniro-dark border border-white cursor-pointer hover:bg-vniro-cyan shadow-lg transition-colors z-10"></div>
+                <div class="absolute top-[30%] left-[70%] w-4 h-4 bg-vniro-dark border border-white cursor-pointer hover:bg-vniro-cyan shadow-lg transition-colors z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-vniro-dark text-white pt-32 pb-40 border-t border-white/10">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <span class="text-xs font-bold tracking-[0.2em] text-vniro-cyan uppercase block mb-6">ВНИРО в кадре</span>
+            <h2 class="text-5xl font-extrabold mb-20 uppercase tracking-tight">Фото и видео</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <div class="group cursor-pointer">
+                    <div class="flex justify-between items-center mb-8 border-b border-white/20 pb-6">
+                        <span class="text-[10px] font-bold tracking-widest text-white uppercase bg-white/10 px-4 py-2">Фото</span>
+                        <span class="text-[10px] font-bold tracking-widest text-vniro-cyan uppercase group-hover:text-white transition-colors">Смотреть все →</span>
+                    </div>
+
+                    <div class="js-smart-image relative aspect-video overflow-hidden border border-white/10 mb-8 bg-cover bg-center transition-all duration-1000 ease-out group-hover:scale-105 brightness-[1.08] contrast-[1.05]" style="background-image: url('images/7418ed7799fa2ae466a00adefbef5112_M.jpg');">
+                                                
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-[0.08]0 transition-opacity bg-vniro-dark/50 backdrop-blur-sm">
+                            <div class="w-20 h-20 bg-vniro-cyan flex items-center justify-center">
+                                <svg class="w-8 h-8 text-vniro-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 leading-snug">Пленарная сессия: оценка запасов и промысловый прогноз</h3>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest font-mono">Фотоархив · ВНИРО</span>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="flex justify-between items-center mb-8 border-b border-white/20 pb-6">
+                        <span class="text-[10px] font-bold tracking-widest text-white uppercase bg-white/10 px-4 py-2">Видео</span>
+                        <span class="text-[10px] font-bold tracking-widest text-vniro-cyan uppercase group-hover:text-white transition-colors">Смотреть все →</span>
+                    </div>
+
+                    <div class="js-smart-image relative aspect-video overflow-hidden border border-white/10 mb-8 bg-cover bg-center transition-all duration-1000 ease-out group-hover:scale-105 brightness-[1.08] contrast-[1.05]" style="background-image: url('images/6d58363d65a2f0058e0ca6157cc957e9_M.jpg');">
+                                                
+                        <div class="absolute inset-0 flex items-center justify-center relative z-20">
+                            <div class="w-24 h-24 bg-vniro-dark border-2 border-white group-hover:bg-vniro-cyan group-hover:border-vniro-cyan flex items-center justify-center transition-colors shadow-2xl">
+                                <svg class="w-10 h-10 text-white group-hover:text-vniro-dark ml-2 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 leading-snug">ВНИРО на Международном рыбопромышленном форуме</h3>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest font-mono">Rutube · Vnirochannel</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050C17] text-white pt-32 pb-16 border-t-4 border-vniro-cyan">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
+                <!-- Логотип -->
+                <div class="col-span-1 md:col-span-4 border-t border-white/10 pt-8">
+                    <div class="text-5xl font-extrabold tracking-tighter mb-6 text-white uppercase">ВНИРО</div>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest leading-relaxed">Государственный научный центр<br>Российской Федерации</p>
+                </div>
+
+                <!-- Контакты -->
+                <div class="col-span-1 md:col-span-3 border-t border-white/10 pt-8">
+                    <h4 class="text-[10px] font-bold text-vniro-cyan tracking-widest uppercase mb-8">Контакты</h4>
+                    <address class="not-italic text-sm text-gray-300 space-y-5">
+                        <p>105187, г. Москва,<br>Окружной проезд, 19</p>
+                        <p class="font-mono text-white font-bold tracking-wider text-base">+7 (499) 264-93-87</p>
+                        <p class="hover:text-vniro-cyan transition-colors cursor-pointer">vniro@vniro.ru</p>
+                    </address>
+                </div>
+
+                <!-- Меню -->
+                <div class="col-span-1 md:col-span-5 border-t border-white/10 pt-8 flex flex-col md:flex-row gap-16">
+                    <div class="flex-1">
+                        <h4 class="text-[10px] font-bold text-vniro-cyan tracking-widest uppercase mb-8">Закупки и контроль</h4>
+                        <ul class="text-sm space-y-5 text-gray-400 font-semibold">
+                            <li><a href="#" class="hover:text-white transition-colors">Закупки</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Противодействие коррупции</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Антимонопольное регулирование</a></li>
+                        </ul>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-[10px] font-bold text-vniro-cyan tracking-widest uppercase mb-8">Соцсети</h4>
+                        <ul class="text-sm space-y-5 text-gray-400 font-semibold">
+                            <li><a href="#" class="hover:text-white transition-colors">ВКонтакте</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">RuTube</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">МАХ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-10 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-500 uppercase tracking-widest font-bold">
+                <p>© 2026 ФГБНУ «ВНИРО»</p>
+                <p class="mt-4 md:mt-0">Разработка: Студия</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипт умной цветокоррекции на Canvas -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const images = document.querySelectorAll('.js-smart-image');
+
+            images.forEach(container => {
+                // Достаем URL картинки из background-image
+                const bgStr = container.style.backgroundImage;
+                const urlMatch = bgStr.match(/url\(['"]?(.*?)['"]?\)/);
+                if (!urlMatch) return;
+                const url = urlMatch[1];
+
+                const img = new Image();
+                img.crossOrigin = "Anonymous"; // Необходимо для Canvas API
+                img.src = url;
+
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+
+                    // Рисуем картинку в скрытый canvas
+                    ctx.drawImage(img, 0, 0);
+
+                    try {
+                        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        const data = imageData.data;
+                        let r = 0, g = 0, b = 0;
+
+                        // Собираем данные всех пикселей
+                        for (let i = 0; i < data.length; i += 4) {
+                            r += data[i];
+                            g += data[i+1];
+                            b += data[i+2];
+                        }
+
+                        const pixelCount = data.length / 4;
+                        r = Math.floor(r / pixelCount);
+                        g = Math.floor(g / pixelCount);
+                        b = Math.floor(b / pixelCount);
+
+                        // Вычисляем воспринимаемую яркость (Luminance)
+                        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+
+                        let cssFilter = "";
+
+                        // Логика умной коррекции на основе анализа:
+                        if (brightness < 90) {
+                            // Темное фото: сильно вытягиваем яркость
+                            cssFilter = "brightness(1.25) contrast(1.05) saturate(1.15)";
+                        } else if (brightness > 200) {
+                            // Пересвеченное фото: оставляем как есть, только добавляем четкости
+                            cssFilter = "brightness(0.98) contrast(1.05) saturate(1.05)";
+                        } else {
+                            // Нормальное фото: добавляем тот самый эффект "высветления", который вам понравился при наведении
+                            cssFilter = "brightness(1.1) contrast(1.05) saturate(1.1)";
+                        }
+
+                        if (r > b + 30 && g > b + 30) {
+                            cssFilter += " sepia(0.15) hue-rotate(-5deg)"; // Очень деликатное охлаждение
+                        }
+
+                        // Применяем вычисленный фильтр динамически
+                        container.style.filter = cssFilter;
+
+                    } catch (e) {
+                        console.warn("CORS заблокировал анализ пикселей для:", url, "Коррекция пропущена.");
+                    }
+                };
+            });
+        });
+    </script>
+</body>
+
+</html>
